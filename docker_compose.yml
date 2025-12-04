@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web:
+    image: reachouttoviji/edureka-drupal:latest
+    ports:
+      - "80:80"
+    volumes:
+      - website_data:/usr/local/apache2/htdocs/
+    deploy:
+      replicas: 3
+      restart_policy:
+        condition: on-failure
+
+volumes:
+  website_data:
